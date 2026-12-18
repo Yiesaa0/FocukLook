@@ -1,0 +1,21 @@
+name: FocusLock
+options:
+  bundleIdPrefix: com.focuslock
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  FocusLock:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/FocusLock
+        excludes:
+          - Assets.xcassets
+    resources:
+      - Sources/FocusLock/Assets.xcassets
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.focuslock.app
+      INFOPLIST_FILE: Sources/FocusLock/Info.plist
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      SWIFT_VERSION: "5.0"
