@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FocusLock">
+  <title>FocusLock</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c0d16;--panel:#151725;--panel2:#1b1e30;--line:#292d43;--muted:#989db5;--text:#f5f5fb;--purple:#8b75ff;--cyan:#66e0d0;--green:#72dda7}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#30265b 0,transparent 38%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
+    button{font:inherit;border:0;cursor:pointer;color:inherit}.wrap{max-width:520px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 18px}.brand{font-weight:850;font-size:22px;letter-spacing:-.7px}.brand span{color:var(--purple)}.avatar{width:40px;height:40px;border-radius:14px;background:#282342;display:grid;place-items:center;color:#c8bdff;font-weight:800}
+    .eyebrow{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:700}.hello{font-size:27px;letter-spacing:-1px;margin:7px 0 18px;font-weight:800}
+    .hero{background:linear-gradient(135deg,#28234b,#191c30 72%);border:1px solid #413969;border-radius:24px;padding:20px;position:relative;overflow:hidden}.herohead{display:flex;justify-content:space-between;align-items:center}.level{background:#ffffff14;padding:7px 10px;border-radius:20px;font-size:12px;color:#d8d0ff}.xp{font-size:34px;font-weight:850;margin:15px 0 3px}.sub{color:#b5b5ce;font-size:13px}.bar{height:8px;background:#ffffff20;border-radius:20px;margin:15px 0 8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:20px;transition:width .3s}.barlabels{display:flex;justify-content:space-between;color:#b5b5ce;font-size:11px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 23px}.stat{background:var(--panel);border:1px solid var(--line);padding:14px 12px;border-radius:18px}.stat strong{display:block;font-size:21px;margin-top:7px}.stat small,.app-info small,.task small{color:var(--muted);font-size:11px}
+    .section{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.section h2{font-size:17px;margin:0}.section button{background:none;color:#bcb1ff;font-size:12px}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}.action{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:15px;text-align:left;min-height:120px}.ico{width:39px;height:39px;border-radius:13px;background:#30294e;display:grid;place-items:center;font-size:20px;margin-bottom:12px}.action b{display:block;font-size:14px}.action small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+    .card,.task,.gamebox{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:15px}.app-row{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.app-row:last-child{border:0}.app-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--panel2)}.app-info{flex:1}.app-info b{font-size:13px}.app-info small{display:block;margin-top:3px}.toggle{width:43px;height:25px;border-radius:20px;background:#383b50;padding:3px}.toggle i{display:block;width:19px;height:19px;border-radius:50%;background:white;transition:.2s}.toggle.on{background:var(--purple)}.toggle.on i{transform:translateX(18px)}
+    .nav{position:fixed;bottom:0;left:0;right:0;background:#11121eee;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.navin{max-width:520px;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nav button{background:none;color:var(--muted);font-size:11px;padding:7px;border-radius:12px}.nav button.active{background:#282342;color:#d9d0ff}.nav span{display:block;font-size:19px;margin-bottom:3px}
+    .page{display:none}.page.active{display:block}.primary,.secondary{padding:13px 15px;border-radius:13px;font-weight:750}.primary{width:100%;background:linear-gradient(100deg,#806aff,#a08aff);color:white;margin-top:14px}.secondary{background:var(--panel2);color:#d7d4ed}
+    .tasklist{display:grid;gap:10px}.task{display:flex;align-items:center;gap:12px}.task .ico{margin:0}.task div:nth-child(2){flex:1}.task small{display:block;margin-top:4px}
+    .gamebox{text-align:center;margin-top:16px;padding:20px}.question{font-size:35px;font-weight:850;margin:28px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.choices button{padding:15px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;font-weight:750}.message{min-height:22px;color:var(--cyan);font-size:13px;margin-top:12px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.empty{color:var(--muted);font-size:13px;padding:12px 0}
+    .modal{position:fixed;inset:0;background:#05060bcc;display:none;align-items:center;justify-content:center;padding:22px;z-index:10}.modal.show{display:flex}.modalbox{width:100%;max-width:420px;background:#191b2c;border:1px solid var(--line);border-radius:22px;padding:20px}.modalbox h2{margin:0 0 8px}.close{float:right;background:var(--panel2);border-radius:10px;padding:7px 10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top"><div class="brand">Focus<span>Lock</span><div class="eyebrow" style="margin-top:4px">DİKKATİNİ GERİ KAZAN</div></div><div class="avatar">F</div></header>
+    <main>
+      <section id="home" class="page active">
+        <div class="eyebrow">BUGÜN KENDİN İÇİN</div><div class="hello">Odaklanmaya hazır mısın?</div>
+        <div class="hero"><div class="herohead"><span class="eyebrow">ODAK YOLCULUĞUN</span><span class="level" id="level">SEVİYE 1</span></div><div class="xp"><span id="xp">0</span> XP</div><div class="sub">Her küçük karar, daha güçlü bir alışkanlık.</div><div class="bar"><i id="xpbar"></i></div><div class="barlabels"><span id="xpnow">0 / 100 XP</span><span id="xptarget">Sonraki seviye: 100 XP</span></div></div>
+        <div class="stats"><div class="stat"><small>Bugünkü görev</small><strong id="tasks">0</strong></div><div class="stat"><small>Başarılı karar</small><strong id="wins">0</strong></div><div class="stat"><small>Seri</small><strong id="streak">0 🔥</strong></div></div>
+        <div class="section"><h2>Hızlı görevler</h2><button data-page="games">Tüm oyunlar →</button></div>
+        <div class="actions">
+          <button class="action" data-game="math"><div class="ico">🧠</div><b>Matematik</b><small>Hızlı düşün, XP kazan</small></button>
+          <button class="action" data-game="reflex"><div class="ico">⚡</div><b>Refleks testi</b><small>Dikkatini ölç</small></button>
+          <button class="action" data-game="memory"><div class="ico">🧩</div><b>Hafıza</b><small>Deseni aklında tut</small></button>
+          <button class="action" data-page="apps"><div class="ico">🔒</div><b>Uygulamalarım</b><small>Odak listesini düzenle</small></button>
+        </div>
+        <div class="section"><h2>Odak listem</h2><button data-page="apps">Düzenle →</button></div><div class="card" id="homeApps"></div>
+      </section>
+      <section id="games" class="page">
+        <div class="eyebrow">ZİHNİNİ ÇALIŞTIR</div><div class="hello">Mini oyunlar</div>
+        <div class="tasklist">
+          <div class="task"><div class="ico">🧠</div><div><b>Matematik</b><small>3 soruyu doğru cevapla · 20 XP</small></div><button class="secondary" data-game="math">Oyna</button></div>
+          <div class="task"><div class="ico">⚡</div><div><b>Refleks testi</b><small>Hedefe zamanında dokun · 15 XP</small></div><button class="secondary" data-game="reflex">Oyna</button></div>
+          <div class="task"><div class="ico">🧩</div><div><b>Hafıza</b><small>Renk dizisini hatırla · 15 XP</small></div><button class="secondary" data-game="memory">Oyna</button></div>
+        </div><div id="gameArea"></div>
+      </section>
+      <section id="apps" class="page">
+        <div class="eyebrow">KENDİ KURALLARIN</div><div class="hello">Odak listem</div>
+        <p class="muted">Dikkatini dağıtan uygulamaları seç. Bu web sürümünde seçimlerin yalnızca FocusLock içindeki listene kaydedilir; iPhone uygulamalarını sistem düzeyinde engellemez.</p>
+        <div class="card" id="appList"></div><button class="primary" data-page="home">Kaydet ve ana sayfaya dön</button>
+      </section>
+      <section id="statsPage" class="page">
+        <div class="eyebrow">İLERLEMEN</div><div class="hello">İstatistikler</div>
+        <div class="stats"><div class="stat"><small>Toplam XP</small><strong id="totalXP">0</strong></div><div class="stat"><small>Tamamlanan görev</small><strong id="totalTasks">0</strong></div><div class="stat"><small>Başarı oranı</small><strong id="rate">—</strong></div></div>
+        <div class="card"><b>Bugünkü hedef</b><p class="muted">Her gün en az bir mini oyun tamamla. Küçük ama düzenli adımlar, büyük değişimlerin başlangıcıdır.</p></div>
+        <button class="secondary" style="margin-top:14px" id="reset">İlerlemeyi sıfırla</button>
+      </section>
+    </main>
+  </div>
+  <nav class="nav"><div class="navin"><button class="active" data-page="home"><span>⌂</span>Ana sayfa</button><button data-page="games"><span>◈</span>Oyunlar</button><button data-page="apps"><span>▣</span>Uygulamalar</button><button data-page="statsPage"><span>▤</span>İstatistik</button></div></nav>
+  <div class="modal" id="modal"><div class="modalbox"><button class="close" id="closeModal">✕</button><h2 id="modalTitle">Görev tamamlandı!</h2><p class="muted" id="modalText">Harika iş.</p><button class="primary" id="continue">Devam et</button></div></div>
+  <script>
+    const defaults=[["Instagram","📸"],["TikTok","🎵"],["YouTube","▶️"],["X","𝕏"],["Reddit","👽"],["Safari","🧭"],["Oyunlar","🎮"]];
+    const stored=localStorage.getItem("focuslock-data");
+    let data=stored?JSON.parse(stored):{xp:0,tasks:0,wins:0,streak:0,apps:{},last:""};
+    const $=id=>document.getElementById(id);
+    function level(){return Math.floor(data.xp/100)+1}
+    function save(){localStorage.setItem("focuslock-data",JSON.stringify(data));render()}
+    function render(){
+      $("xp").textContent=data.xp;$("level").textContent="SEVİYE "+level();$("xpbar").style.width=(data.xp%100)+"%";
+      $("xpnow").textContent=(data.xp%100)+" / 100 XP";$("xptarget").textContent="Sonraki seviye: "+(level()*100)+" XP";
+      $("tasks").textContent=data.tasks;$("wins").textContent=data.wins;$("streak").textContent=data.streak+" 🔥";
+      $("totalXP").textContent=data.xp;$("totalTasks").textContent=data.tasks;$("rate").textContent=data.tasks?Math.round(data.wins/data.tasks*100)+"%":"—";
+      const selected=defaults.filter(a=>data.apps[a[0]]);
+      $("homeApps").innerHTML=selected.length?selected.map(a=>`<div class="app-row"><div class="app-icon">${a[1]}</div><div class="app-info"><b>${a[0]}</b><small>Odak listende</small></div><span style="color:var(--green)">●</span></div>`).join(""):'<div class="empty">Henüz uygulama seçmedin.</div>';
+      $("appList").innerHTML=defaults.map(a=>`<div class="app-row"><div class="app-icon">${a[1]}</div><div class="app-info"><b>${a[0]}</b><small>Odak listene ekle</small></div><button class="toggle ${data.apps[a[0]]?"on":""}" data-toggle="${a[0]}" aria-label="${a[0]} odağa ekle"><i></i></button></div>`).join("");
+    }
+    function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id!=="games")$("gameArea").innerHTML=""}
+    function reward(points){data.xp+=points;data.tasks++;data.wins++;const today=new Date().toDateString();if(data.last!==today){data.streak++;data.last=today}save();$("modalTitle").textContent="Görev tamamlandı!";$("modalText").textContent=`+${points} XP kazandın. Toplam ${data.xp} XP. Güzel iş!`;$("modal").classList.add("show")}
+    function startMath(){showPage("games");let n=0;const area=$("gameArea");function next(){if(n===3){area.innerHTML='<div class="gamebox"><h2>Harika! 🎉</h2><p class="muted">3 soruyu tamamladın.</p><button class="primary" id="claim">20 XP kazan</button></div>';$("claim").onclick=()=>reward(20);return}const a=Math.floor(Math.random()*12)+3,b=Math.floor(Math.random()*12)+2,ans=a+b,opts=[ans,ans+2,ans-1,ans+3].sort(()=>Math.random()-.5);area.innerHTML=`<div class="gamebox"><div class="eyebrow">SORU ${n+1}/3</div><div class="question">${a} + ${b} = ?</div><div class="choices">${opts.map(o=>`<button data-answer="${o}">${o}</button>`).join("")}</div><div class="message" id="msg"></div></div>`;area.querySelectorAll("[data-answer]").forEach(button=>button.onclick=()=>{if(Number(button.dataset.answer)===ans){n++;next()}else $("msg").textContent="Tekrar dene 🙂"})}next()}
+    function startReflex(){showPage("games");$("gameArea").innerHTML='<div class="gamebox"><div class="eyebrow">REFLEKS TESTİ</div><h2>Hazır olduğunda başla</h2><p class="muted">Başla’ya bas. Hedef belirdiğinde mümkün olduğunca hızlı dokun.</p><button class="primary" id="refStart">Başla</button><div id="refTarget"></div><div class="message" id="refMsg"></div></div>';$("refStart").onclick=()=>{const startButton=$("refStart"),target=$("refTarget"),msg=$("refMsg");msg.textContent="Bekle...";startButton.disabled=true;setTimeout(()=>{if(!document.body.contains(target))return;const start=performance.now();target.innerHTML='<button class="primary" style="background:#1caa83;font-size:22px;padding:30px" id="hit">DOKUN!</button>';$("hit").onclick=()=>{msg.textContent="Tepki süren: "+Math.round(performance.now()-start)+" ms";target.innerHTML="";startButton.disabled=false;startButton.textContent="Tekrar dene";const claim=document.createElement("button");claim.className="secondary";claim.style.marginTop="10px";claim.textContent="15 XP kazan";claim.onclick=()=>reward(15);msg.append(document.createElement("br"),claim)}},1000+Math.random()*2500)}}
+    function startMemory(){showPage("games");const colors=["🟣","🟢","🟡","🔵"],seq=Array.from({length:4},()=>colors[Math.floor(Math.random()*colors.length)]);let input=[];$("gameArea").innerHTML='<div class="gamebox"><div class="eyebrow">HAFIZA TESTİ</div><h2>Deseni aklında tut</h2><p class="muted" id="memText">Diziyi görmek için başla.</p><div id="memSeq" class="question" style="font-size:28px;min-height:42px"></div><button class="primary" id="memStart">Göster</button><div class="choices" id="memChoices"></div><div class="message" id="memMsg"></div></div>';$("memStart").onclick=()=>{$("memSeq").textContent=seq.join(" ");$("memStart").style.display="none";setTimeout(()=>{if(!$("memSeq"))return;$("memSeq").textContent="";$("memText").textContent="Şimdi aynı sırayla seç.";const choices=$("memChoices");colors.forEach(color=>{const button=document.createElement("button");button.textContent=color;button.onclick=()=>{input.push(color);if(color!==seq[input.length-1]){$("memMsg").textContent="Olmadı, tekrar deneyebilirsin.";input=[];return}if(input.length===seq.length){$("memMsg").textContent="Doğru sıra!";choices.innerHTML='<button class="primary" id="memoryClaim">15 XP kazan</button>';$("memoryClaim").onclick=()=>reward(15)}};choices.append(button)})},1800)}}
+    document.addEventListener("click",event=>{const page=event.target.closest("[data-page]");if(page)showPage(page.dataset.page);const game=event.target.closest("[data-game]");if(game){({math:startMath,reflex:startReflex,memory:startMemory})[game.dataset.game]()}const toggle=event.target.closest("[data-toggle]");if(toggle){const name=toggle.dataset.toggle;data.apps[name]=!data.apps[name];save()}});
+    $("closeModal").onclick=$("continue").onclick=()=>$("modal").classList.remove("show");
+    $("reset").onclick=()=>{if(confirm("Tüm ilerlemen silinsin mi?")){data={xp:0,tasks:0,wins:0,streak:0,apps:{},last:""};save()}};
+    render();
+  </script>
+</body>
+</html>
